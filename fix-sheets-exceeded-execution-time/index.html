@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fix &quot;Exceeded Maximum Execution Time&quot; in Google Sheets</title>
+<meta name="description" content="Fix the Apps Script &quot;Exceeded maximum execution time&quot; error in Google Sheets with batch reads and writes, chunked runs, triggers and saved progress.">
+<link rel="canonical" href="https://www.toolrubric.com/fix-sheets-exceeded-execution-time/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article"><meta property="og:title" content="Fix &quot;Exceeded Maximum Execution Time&quot; in Google Sheets"><meta property="og:description" content="Fix the Apps Script &quot;Exceeded maximum execution time&quot; error in Google Sheets with batch reads and writes, chunked runs, triggers and saved progress."><meta property="og:url" content="https://www.toolrubric.com/fix-sheets-exceeded-execution-time/"><meta property="og:site_name" content="ToolRubric">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="ToolRubric" href="/feed.xml">
+
+<style>:root{--ink:#1f2933;--muted:#5b6670;--line:#e3e7eb;--accent:#0b6e79;--bg:#fff;--soft:#f5f8f9}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--accent)}a:hover{text-decoration-thickness:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header.site{border-bottom:1px solid var(--line)}header.site .wrap{max-width:1040px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-top:14px;padding-bottom:14px}
+.logo{font-weight:800;font-size:21px;color:var(--ink);text-decoration:none;letter-spacing:-.3px}.logo span{color:var(--accent)}
+nav.main{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px}nav.main a{color:var(--muted);text-decoration:none}nav.main a:hover{color:var(--accent)}
+main{padding:28px 0 48px}h1{font-size:34px;line-height:1.2;margin:.2em 0 .4em;letter-spacing:-.5px}h2{font-size:25px;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:20px;margin:1.4em 0 .4em}
+p{margin:0 0 1em}ul,ol{padding-left:1.3em}li{margin:.3em 0}code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:.92em}
+.meta{color:var(--muted);font-size:14px;margin-bottom:18px}.crumbs{font-size:14px;color:var(--muted)}.crumbs a{color:var(--muted)}
+.table{overflow-x:auto;margin:1.2em 0}table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}th{background:var(--soft)}
+.note{border-left:4px solid var(--accent);background:var(--soft);padding:12px 16px;margin:1.2em 0;border-radius:0 6px 6px 0}
+.toc{background:var(--soft);border-radius:8px;padding:14px 18px;margin:18px 0;font-size:15px}.toc strong{display:block;margin-bottom:4px}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:12px 14px;overflow-x:auto;font-size:14px;line-height:1.5}pre code{background:none;padding:0}
+.faq h3{font-size:18px}.sources{font-size:14px;color:var(--muted)}
+.cards{list-style:none;padding:0}.cards li{border-bottom:1px solid var(--line);padding:16px 0}.cards a{font-weight:700;font-size:19px;text-decoration:none}.cards p{margin:.3em 0 0;color:var(--muted);font-size:15px}
+.cat{font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--accent);font-weight:700}
+footer.site{border-top:1px solid var(--line);padding:24px 0;font-size:14px;color:var(--muted)}footer.site a{color:var(--muted);margin-right:14px}
+@media(max-width:600px){h1{font-size:28px}h2{font-size:22px}body{font-size:16.5px}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Fix \"Exceeded Maximum Execution Time\" in Google Sheets","description":"Fix the Apps Script \"Exceeded maximum execution time\" error in Google Sheets with batch reads and writes, chunked runs, triggers and saved progress.","datePublished":"2026-12-14","dateModified":"2026-12-14","mainEntityOfPage":"https://www.toolrubric.com/fix-sheets-exceeded-execution-time/","author":{"@type":"Organization","name":"ToolRubric Editorial Team","url":"https://www.toolrubric.com/about/"},"publisher":{"@type":"Organization","name":"ToolRubric","url":"https://www.toolrubric.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.toolrubric.com/"},{"@type":"ListItem","position":2,"name":"Troubleshooting & Fixes","item":"https://www.toolrubric.com/troubleshooting-fixes/"},{"@type":"ListItem","position":3,"name":"How to Fix \"Exceeded Maximum Execution Time\" in Google Sheets","item":"https://www.toolrubric.com/fix-sheets-exceeded-execution-time/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the maximum execution time for Google Apps Script?","acceptedAnswer":{"@type":"Answer","text":"Google lists a script runtime limit of 6 minutes per execution for both consumer and Workspace accounts. Custom functions used in a cell are limited to 30 seconds."}},{"@type":"Question","name":"Why do I get \"Exceeded maximum execution time\" in a custom function?","acceptedAnswer":{"@type":"Answer","text":"Custom functions called from a cell can run for only 30 seconds. Move the heavy work into a regular script that writes values to the sheet, or make the function read fewer cells."}},{"@type":"Question","name":"What does \"Service using too much computer time for one day\" mean?","acceptedAnswer":{"@type":"Answer","text":"It means your triggers used up their daily runtime quota. Google lists 90 minutes per day for consumer accounts and 6 hours per day for Workspace accounts."}},{"@type":"Question","name":"Can I increase the Apps Script time limit?","acceptedAnswer":{"@type":"Answer","text":"You cannot raise the 6-minute limit yourself. Google's best-practices page recommends batching operations, splitting work into chunks and resuming with a time-driven trigger."}}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5849935920443943" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="logo" href="/">Tool<span>Rubric</span></a>
+<nav class="main" aria-label="Main"><a href="/software-comparisons/">Software Comparisons</a><a href="/workflow-automation/">Workflow Automation</a><a href="/troubleshooting-fixes/">Troubleshooting & Fixes</a><a href="/productivity-ai-tools/">Productivity & AI Tools</a><a href="/about/">About</a></nav></div></header>
+<main><div class="wrap"><p class="crumbs"><a href="/">Home</a> › <a href="/troubleshooting-fixes/">Troubleshooting & Fixes</a></p><h1>How to Fix &quot;Exceeded Maximum Execution Time&quot; in Google Sheets</h1><p class="meta">By the ToolRubric Editorial Team · Updated December 14, 2026</p><nav class="toc" aria-label="Contents"><strong>In this guide</strong><ol><li><a href="#what-are-the-apps-script-time-limits">What are the Apps Script time limits?</a></li><li><a href="#why-is-my-script-so-slow">Why is my script so slow?</a></li><li><a href="#fix-1-read-and-write-in-batches">Fix 1: read and write in batches</a></li><li><a href="#fix-2-split-long-jobs-into-chunks">Fix 2: split long jobs into chunks</a></li><li><a href="#fix-3-move-heavy-custom-functions-into-a-script">Fix 3: move heavy custom functions into a script</a></li><li><a href="#fix-4-cache-slow-external-calls">Fix 4: cache slow external calls</a></li><li><a href="#what-if-the-error-says-too-much-computer-time-for-one-day">What if the error says &quot;too much computer time for one day&quot;?</a></li></ol></nav><p>&quot;Exceeded maximum execution time&quot; means your Apps Script ran longer than Google allows, which is 6 minutes per execution, or 30 seconds for a custom function used in a cell. The fix is to make the script do less per run: read and write in batches, then split the remaining work into chunks that resume on a timer.</p>
+<p>Most scripts that hit the limit are slow because they touch the sheet one cell at a time. Fixing that alone often turns a 6-minute script into a few seconds.</p>
+<h2 id="what-are-the-apps-script-time-limits">What are the Apps Script time limits?</h2>
+<div class="table"><table><thead><tr><th>Limit</th><th>Consumer (gmail.com)</th><th>Google Workspace</th></tr></thead><tbody><tr><td><strong>Script runtime</strong></td><td>6 min per execution</td><td>6 min per execution</td></tr><tr><td><strong>Custom function runtime</strong></td><td>30 sec per execution</td><td>30 sec per execution</td></tr><tr><td><strong>Triggers total runtime</strong></td><td>90 min per day</td><td>6 hr per day</td></tr><tr><td><strong>Simultaneous executions</strong></td><td>30 per user</td><td>30 per user</td></tr><tr><td><strong>Triggers</strong></td><td>20 per user per script</td><td>20 per user per script</td></tr></tbody></table></div>
+<p>These figures come from Google's quotas page, which notes that limits can change. Google's best-practices page also mentions 30 minutes for some Workspace accounts, so check the quotas page for your account type.</p>
+<h2 id="why-is-my-script-so-slow">Why is my script so slow?</h2>
+<p>Google's best-practices page says scripts run faster when you minimize calls to other services, including Sheets. Every <code>getValue()</code> or <code>setValue()</code> on a single cell is a separate call.</p>
+<p>Google gives an example where 10,000 single-cell writes took about 70 seconds and one batched write took about 1 second. Alternating reads and writes inside a loop is the most common cause of this error.</p>
+<h2 id="fix-1-read-and-write-in-batches">Fix 1: read and write in batches</h2>
+<p>Read the whole range once with <code>getValues()</code>, change the data in JavaScript, and write it back once with <code>setValues()</code>.</p>
+<pre><code>function updatePrices() {
+  const sheet = SpreadsheetApp.getActiveSheet();
+  const range = sheet.getDataRange();
+  const values = range.getValues();
+  for (let r = 1; r &lt; values.length; r++) {
+    values[r][2] = values[r][1] * 1.1;
+  }
+  range.setValues(values);
+}</code></pre>
+<ul><li><strong>One read:</strong> <code>getDataRange()</code> returns the range where data is present.</li><li><strong>One write:</strong> <code>setValues()</code> writes the whole grid back in a single call.</li><li><strong>No sheet calls in the loop:</strong> the loop only works on the array.</li></ul>
+<h2 id="fix-2-split-long-jobs-into-chunks">Fix 2: split long jobs into chunks</h2>
+<p>If a job is still too big after batching, process part of it, save your place, and stop before the limit. Google's best-practices page recommends storing state with the Properties service and resuming with a time-driven trigger.</p>
+<pre><code>function processInChunks() {
+  const props = PropertiesService.getScriptProperties();
+  const start = Number(props.getProperty('nextRow') || 2);
+  const sheet = SpreadsheetApp.getActiveSheet();
+  const last = sheet.getLastRow();
+  const end = Math.min(start + 499, last);
+  const range = sheet.getRange(start, 1, end - start + 1, 3);
+  const values = range.getValues();
+  // ...work on values here...
+  range.setValues(values);
+  if (end &lt; last) {
+    props.setProperty('nextRow', String(end + 1));
+  } else {
+    props.deleteProperty('nextRow');
+  }
+}</code></pre>
+<p>Then add a time-driven trigger that runs <code>processInChunks</code> every few minutes until the job is done. Adjust the chunk size (500 rows here) so each run finishes well under 6 minutes.</p>
+<h2 id="fix-3-move-heavy-custom-functions-into-a-script">Fix 3: move heavy custom functions into a script</h2>
+<p>A custom function in a cell has only 30 seconds. If a formula like <code>=MYFUNCTION(A2:A5000)</code> times out, replace it with a regular function that calculates all results in one batch and writes them as values.</p>
+<p>You can run that function from a menu, a button or a time-driven trigger. Cells then show plain values, which also makes the sheet faster to open.</p>
+<h2 id="fix-4-cache-slow-external-calls">Fix 4: cache slow external calls</h2>
+<p>If your script calls an API with <code>UrlFetchApp</code>, the network time counts toward the 6 minutes. Google recommends the Cache service to reuse results between executions.</p>
+<ul><li><strong>Cache repeated lookups:</strong> store the response with <code>CacheService.getScriptCache()</code> and an expiry.</li><li><strong>Fetch less often:</strong> pull data on a schedule instead of on every edit.</li></ul>
+<h2 id="what-if-the-error-says-too-much-computer-time-for-one-day">What if the error says &quot;too much computer time for one day&quot;?</h2>
+<p>That message is about the daily trigger quota, not one run. Google lists 90 minutes of trigger runtime per day for consumer accounts and 6 hours for Workspace accounts, resetting 24 hours after the first request.</p>
+<p>Run triggers less often, make each run faster with Fix 1, or move the work to a Workspace account. If you only need regular exports, see <a href="/export-google-sheets-csv-automatically/">how to export Google Sheets to CSV automatically</a>. For timeouts in other tools, read <a href="/fix-zapier-webhook-timeout/">how to fix Zapier webhook timeout errors</a>.</p><section class="faq"><h2 id="faq">Frequently asked questions</h2><h3>What is the maximum execution time for Google Apps Script?</h3><p>Google lists a script runtime limit of 6 minutes per execution for both consumer and Workspace accounts. Custom functions used in a cell are limited to 30 seconds.</p><h3>Why do I get &quot;Exceeded maximum execution time&quot; in a custom function?</h3><p>Custom functions called from a cell can run for only 30 seconds. Move the heavy work into a regular script that writes values to the sheet, or make the function read fewer cells.</p><h3>What does &quot;Service using too much computer time for one day&quot; mean?</h3><p>It means your triggers used up their daily runtime quota. Google lists 90 minutes per day for consumer accounts and 6 hours per day for Workspace accounts.</p><h3>Can I increase the Apps Script time limit?</h3><p>You cannot raise the 6-minute limit yourself. Google's best-practices page recommends batching operations, splitting work into chunks and resuming with a time-driven trigger.</p></section><h2 id="related">Related guides</h2><ul><li><a href="/fix-zapier-webhook-timeout/">How to Fix Zapier Webhook Timeout Errors</a></li></ul><section class="sources"><h2 id="sources">Sources</h2><ul><li><a href="https://developers.google.com/apps-script/guides/services/quotas" rel="noopener nofollow" target="_blank">Apps Script quotas and limits (Google)</a></li><li><a href="https://developers.google.com/apps-script/guides/support/best-practices" rel="noopener nofollow" target="_blank">Apps Script best practices (Google)</a></li><li><a href="https://developers.google.com/apps-script/guides/triggers/installable" rel="noopener nofollow" target="_blank">Installable triggers (Google)</a></li><li><a href="https://developers.google.com/apps-script/reference/properties/properties-service" rel="noopener nofollow" target="_blank">PropertiesService reference (Google)</a></li></ul><p>Pricing and features change often. Always confirm current plans on the vendor's official pricing page.</p></section></div></main>
+<footer class="site"><div class="wrap"><p><a href="/about/">About Us</a><a href="/editorial-guidelines/">Editorial Guidelines</a><a href="/contact/">Contact Us</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms of Service</a></p>
+<p>&copy; 2026 ToolRubric. Independent publication. Product names and trademarks belong to their owners.</p></div></footer>
+</body>
+</html>

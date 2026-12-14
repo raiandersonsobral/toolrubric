@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Export Google Sheets to CSV Automatically</title>
+<meta name="description" content="Export a Google Sheet to a CSV file in Google Drive on a schedule with a short Apps Script and a time-driven trigger. No add-ons or paid tools.">
+<link rel="canonical" href="https://www.toolrubric.com/export-google-sheets-csv-automatically/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article"><meta property="og:title" content="How to Export Google Sheets to CSV Automatically"><meta property="og:description" content="Export a Google Sheet to a CSV file in Google Drive on a schedule with a short Apps Script and a time-driven trigger. No add-ons or paid tools."><meta property="og:url" content="https://www.toolrubric.com/export-google-sheets-csv-automatically/"><meta property="og:site_name" content="ToolRubric">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="ToolRubric" href="/feed.xml">
+
+<style>:root{--ink:#1f2933;--muted:#5b6670;--line:#e3e7eb;--accent:#0b6e79;--bg:#fff;--soft:#f5f8f9}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--accent)}a:hover{text-decoration-thickness:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header.site{border-bottom:1px solid var(--line)}header.site .wrap{max-width:1040px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-top:14px;padding-bottom:14px}
+.logo{font-weight:800;font-size:21px;color:var(--ink);text-decoration:none;letter-spacing:-.3px}.logo span{color:var(--accent)}
+nav.main{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px}nav.main a{color:var(--muted);text-decoration:none}nav.main a:hover{color:var(--accent)}
+main{padding:28px 0 48px}h1{font-size:34px;line-height:1.2;margin:.2em 0 .4em;letter-spacing:-.5px}h2{font-size:25px;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:20px;margin:1.4em 0 .4em}
+p{margin:0 0 1em}ul,ol{padding-left:1.3em}li{margin:.3em 0}code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:.92em}
+.meta{color:var(--muted);font-size:14px;margin-bottom:18px}.crumbs{font-size:14px;color:var(--muted)}.crumbs a{color:var(--muted)}
+.table{overflow-x:auto;margin:1.2em 0}table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}th{background:var(--soft)}
+.note{border-left:4px solid var(--accent);background:var(--soft);padding:12px 16px;margin:1.2em 0;border-radius:0 6px 6px 0}
+.toc{background:var(--soft);border-radius:8px;padding:14px 18px;margin:18px 0;font-size:15px}.toc strong{display:block;margin-bottom:4px}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:12px 14px;overflow-x:auto;font-size:14px;line-height:1.5}pre code{background:none;padding:0}
+.faq h3{font-size:18px}.sources{font-size:14px;color:var(--muted)}
+.cards{list-style:none;padding:0}.cards li{border-bottom:1px solid var(--line);padding:16px 0}.cards a{font-weight:700;font-size:19px;text-decoration:none}.cards p{margin:.3em 0 0;color:var(--muted);font-size:15px}
+.cat{font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--accent);font-weight:700}
+footer.site{border-top:1px solid var(--line);padding:24px 0;font-size:14px;color:var(--muted)}footer.site a{color:var(--muted);margin-right:14px}
+@media(max-width:600px){h1{font-size:28px}h2{font-size:22px}body{font-size:16.5px}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Export Google Sheets to CSV Automatically","description":"Export a Google Sheet to a CSV file in Google Drive on a schedule with a short Apps Script and a time-driven trigger. No add-ons or paid tools.","datePublished":"2026-12-14","dateModified":"2026-12-14","mainEntityOfPage":"https://www.toolrubric.com/export-google-sheets-csv-automatically/","author":{"@type":"Organization","name":"ToolRubric Editorial Team","url":"https://www.toolrubric.com/about/"},"publisher":{"@type":"Organization","name":"ToolRubric","url":"https://www.toolrubric.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.toolrubric.com/"},{"@type":"ListItem","position":2,"name":"Workflow Automation","item":"https://www.toolrubric.com/workflow-automation/"},{"@type":"ListItem","position":3,"name":"How to Export Google Sheets to CSV Automatically","item":"https://www.toolrubric.com/export-google-sheets-csv-automatically/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can Google Sheets export to CSV automatically?","acceptedAnswer":{"@type":"Answer","text":"Sheets has no built-in scheduled export, but a short Apps Script with a time-driven trigger can save a CSV copy to Google Drive as often as every minute or as rarely as once a month."}},{"@type":"Question","name":"Is there a size limit for the CSV file?","acceptedAnswer":{"@type":"Answer","text":"Google's reference says Folder.createFile with a MIME type throws an exception if the content is larger than 10 MB. Split very large sheets into several files."}},{"@type":"Question","name":"Does the export run when my computer is off?","acceptedAnswer":{"@type":"Answer","text":"Yes. Time-driven triggers run on Google's servers under the account that created them, so your computer does not need to be on."}},{"@type":"Question","name":"Why did my scheduled export stop running?","acceptedAnswer":{"@type":"Answer","text":"Common causes are the 6-minute runtime limit, the daily trigger runtime quota, or lost access to the sheet. Google emails a \"Summary of failures for Apps Script\" when a trigger fails."}}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5849935920443943" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="logo" href="/">Tool<span>Rubric</span></a>
+<nav class="main" aria-label="Main"><a href="/software-comparisons/">Software Comparisons</a><a href="/workflow-automation/">Workflow Automation</a><a href="/troubleshooting-fixes/">Troubleshooting & Fixes</a><a href="/productivity-ai-tools/">Productivity & AI Tools</a><a href="/about/">About</a></nav></div></header>
+<main><div class="wrap"><p class="crumbs"><a href="/">Home</a> › <a href="/workflow-automation/">Workflow Automation</a></p><h1>How to Export Google Sheets to CSV Automatically</h1><p class="meta">By the ToolRubric Editorial Team · Updated December 14, 2026</p><nav class="toc" aria-label="Contents"><strong>In this guide</strong><ol><li><a href="#which-export-method-should-you-use">Which export method should you use?</a></li><li><a href="#step-1-open-the-apps-script-editor">Step 1: Open the Apps Script editor</a></li><li><a href="#step-2-paste-the-export-script">Step 2: Paste the export script</a></li><li><a href="#step-3-run-it-once-and-authorize">Step 3: Run it once and authorize</a></li><li><a href="#step-4-schedule-it-with-a-time-driven-trigger">Step 4: Schedule it with a time-driven trigger</a></li><li><a href="#what-limits-should-you-know-about">What limits should you know about?</a></li><li><a href="#how-do-i-keep-only-the-latest-file">How do I keep only the latest file?</a></li><li><a href="#troubleshooting-the-scheduled-export">Troubleshooting the scheduled export</a></li></ol></nav><p>To export Google Sheets to CSV automatically, add a short Apps Script that converts the sheet's data to CSV text and saves it to a Drive folder, then schedule it with a time-driven trigger. It is free, runs on Google's servers, and needs no add-on.</p>
+<p>The script below takes about 10 minutes to set up. You can run it hourly, daily or weekly, and every run creates a dated CSV file.</p>
+<h2 id="which-export-method-should-you-use">Which export method should you use?</h2>
+<div class="table"><table><thead><tr><th>Method</th><th>Automatic?</th><th>Cost</th><th>Best for</th></tr></thead><tbody><tr><td><strong>Apps Script + time-driven trigger</strong></td><td>Yes</td><td>Free</td><td>Scheduled CSV files in Drive</td></tr><tr><td><strong>Automation tool (Zapier, Make)</strong></td><td>Yes</td><td>Uses tasks or credits</td><td>Sending rows to other apps</td></tr><tr><td><strong>Manual download from Sheets</strong></td><td>No</td><td>Free</td><td>One-off exports</td></tr></tbody></table></div>
+<p>This guide covers the Apps Script method, because it is free and stays inside your Google account. If you need rows pushed into another app instead, see <a href="/zapier-vs-make/">Zapier vs Make</a>.</p>
+<h2 id="step-1-open-the-apps-script-editor">Step 1: Open the Apps Script editor</h2>
+<p>Open your spreadsheet and open Apps Script from the Extensions menu. A bound script project opens in a new tab.</p>
+<p>Note the ID of the Drive folder where the CSV files should go. It is the long code at the end of the folder's URL.</p>
+<h2 id="step-2-paste-the-export-script">Step 2: Paste the export script</h2>
+<p>Replace the code in the editor with the function below, then change <code>FOLDER_ID</code> and <code>SHEET_NAME</code>.</p>
+<pre><code>const FOLDER_ID = 'paste-your-folder-id-here';
+const SHEET_NAME = 'Sheet1';
+
+function exportSheetToCsv() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = ss.getSheetByName(SHEET_NAME);
+  const values = sheet.getDataRange().getValues();
+  const csv = values.map(row =&gt; row.map(cell =&gt; {
+    const text = String(cell).replace(/&quot;/g, '&quot;&quot;');
+    return /[&quot;,\n]/.test(text) ? '&quot;' + text + '&quot;' : text;
+  }).join(',')).join('\n');
+  const stamp = Utilities.formatDate(new Date(), ss.getSpreadsheetTimeZone(), 'yyyy-MM-dd_HHmm');
+  const folder = DriveApp.getFolderById(FOLDER_ID);
+  folder.createFile(SHEET_NAME + '_' + stamp + '.csv', csv, MimeType.CSV);
+}</code></pre>
+<ul><li><strong>Reads once:</strong> <code>getDataRange().getValues()</code> returns the grid of values where data is present.</li><li><strong>Escapes safely:</strong> cells with commas, quotes or line breaks are wrapped in quotes.</li><li><strong>Saves to Drive:</strong> <code>Folder.createFile(name, content, mimeType)</code> creates the file, and <code>MimeType.CSV</code> marks it as a CSV text file.</li></ul>
+<h2 id="step-3-run-it-once-and-authorize">Step 3: Run it once and authorize</h2>
+<p>Select <code>exportSheetToCsv</code> in the function list and click Run. Google asks you to authorize access to your spreadsheet and Drive the first time.</p>
+<p>Check the Drive folder. You should see a file named like <code>Sheet1_2026-12-14_0900.csv</code>.</p>
+<h2 id="step-4-schedule-it-with-a-time-driven-trigger">Step 4: Schedule it with a time-driven trigger</h2>
+<p>Google's documentation describes the steps: in the Apps Script project, click <strong>Triggers</strong> on the left, click <strong>Add Trigger</strong> at the bottom right, configure the trigger and click <strong>Save</strong>.</p>
+<ol><li><strong>Function:</strong> choose <code>exportSheetToCsv</code>.</li><li><strong>Event source:</strong> choose time-driven.</li><li><strong>Frequency:</strong> pick an hourly, daily, weekly or monthly timer.</li><li><strong>Save:</strong> the export now runs on its own.</li></ol>
+<p>Google says time-driven triggers can run as often as every minute or as rarely as once a month. The exact run time can shift within the chosen hour.</p>
+<h2 id="what-limits-should-you-know-about">What limits should you know about?</h2>
+<div class="table"><table><thead><tr><th>Limit</th><th>Value</th></tr></thead><tbody><tr><td><strong>Script runtime</strong></td><td>6 minutes per execution</td></tr><tr><td><strong>Triggers total runtime</strong></td><td>90 min/day (consumer), 6 hr/day (Workspace)</td></tr><tr><td><strong>Triggers per script</strong></td><td>20 per user</td></tr><tr><td><strong>CSV file size</strong></td><td>createFile with a MIME type throws above 10 MB</td></tr></tbody></table></div>
+<p>If a sheet is too large for one file, export each tab separately or split the rows across several runs. Our guide to <a href="/fix-sheets-exceeded-execution-time/">fixing &quot;Exceeded maximum execution time&quot;</a> explains how to process data in chunks.</p>
+<h2 id="how-do-i-keep-only-the-latest-file">How do I keep only the latest file?</h2>
+<p>The script above creates a new file each run, which gives you a history. If you want one file that is always current, delete older copies inside the same function.</p>
+<ul><li><strong>Keep history:</strong> leave the script as it is and clean the folder monthly.</li><li><strong>Single file:</strong> before creating the new file, move files with the same base name to trash with <code>setTrashed(true)</code>.</li></ul>
+<h2 id="troubleshooting-the-scheduled-export">Troubleshooting the scheduled export</h2>
+<p>When a trigger fails, Google sends an email titled &quot;Summary of failures for Apps Script&quot; from noreply-apps-scripts-notifications@google.com. Open the project's Executions page to see the error.</p>
+<ul><li><strong>Wrong sheet name:</strong> <code>getSheetByName</code> returns nothing if the tab was renamed.</li><li><strong>Lost access:</strong> installable triggers run as the user who created them and stop if that user loses edit access.</li><li><strong>Daily quota:</strong> frequent triggers can use up the daily runtime quota.</li></ul>
+<p>Need to alert a team when a file lands? Pair this with <a href="/slack-jira-integration-bug-tracking/">Slack and Jira notifications</a> for your bug or ops channel.</p><section class="faq"><h2 id="faq">Frequently asked questions</h2><h3>Can Google Sheets export to CSV automatically?</h3><p>Sheets has no built-in scheduled export, but a short Apps Script with a time-driven trigger can save a CSV copy to Google Drive as often as every minute or as rarely as once a month.</p><h3>Is there a size limit for the CSV file?</h3><p>Google's reference says Folder.createFile with a MIME type throws an exception if the content is larger than 10 MB. Split very large sheets into several files.</p><h3>Does the export run when my computer is off?</h3><p>Yes. Time-driven triggers run on Google's servers under the account that created them, so your computer does not need to be on.</p><h3>Why did my scheduled export stop running?</h3><p>Common causes are the 6-minute runtime limit, the daily trigger runtime quota, or lost access to the sheet. Google emails a &quot;Summary of failures for Apps Script&quot; when a trigger fails.</p></section><h2 id="related">Related guides</h2><ul><li><a href="/slack-jira-integration-bug-tracking/">How to Integrate Slack with Jira for Bug Tracking</a></li></ul><section class="sources"><h2 id="sources">Sources</h2><ul><li><a href="https://developers.google.com/apps-script/guides/triggers/installable" rel="noopener nofollow" target="_blank">Installable triggers (Google)</a></li><li><a href="https://developers.google.com/apps-script/reference/drive/folder" rel="noopener nofollow" target="_blank">Folder class reference (Google)</a></li><li><a href="https://developers.google.com/apps-script/reference/base/mime-type" rel="noopener nofollow" target="_blank">MimeType enum reference (Google)</a></li><li><a href="https://developers.google.com/apps-script/guides/services/quotas" rel="noopener nofollow" target="_blank">Apps Script quotas (Google)</a></li></ul><p>Pricing and features change often. Always confirm current plans on the vendor's official pricing page.</p></section></div></main>
+<footer class="site"><div class="wrap"><p><a href="/about/">About Us</a><a href="/editorial-guidelines/">Editorial Guidelines</a><a href="/contact/">Contact Us</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms of Service</a></p>
+<p>&copy; 2026 ToolRubric. Independent publication. Product names and trademarks belong to their owners.</p></div></footer>
+</body>
+</html>
