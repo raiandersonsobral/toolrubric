@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Save Gmail Attachments to Google Drive Automatically</title>
+<meta name="description" content="Save Gmail attachments to a Google Drive folder automatically with a free Apps Script and a time-driven trigger. Copy-paste code, filters and fixes.">
+<link rel="canonical" href="https://www.toolrubric.com/gmail-attachments-to-google-drive/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article"><meta property="og:title" content="Save Gmail Attachments to Google Drive Automatically"><meta property="og:description" content="Save Gmail attachments to a Google Drive folder automatically with a free Apps Script and a time-driven trigger. Copy-paste code, filters and fixes."><meta property="og:url" content="https://www.toolrubric.com/gmail-attachments-to-google-drive/"><meta property="og:site_name" content="ToolRubric">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="ToolRubric" href="/feed.xml">
+
+<style>:root{--ink:#1f2933;--muted:#5b6670;--line:#e3e7eb;--accent:#0b6e79;--bg:#fff;--soft:#f5f8f9}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--accent)}a:hover{text-decoration-thickness:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header.site{border-bottom:1px solid var(--line)}header.site .wrap{max-width:1040px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-top:14px;padding-bottom:14px}
+.logo{font-weight:800;font-size:21px;color:var(--ink);text-decoration:none;letter-spacing:-.3px}.logo span{color:var(--accent)}
+nav.main{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px}nav.main a{color:var(--muted);text-decoration:none}nav.main a:hover{color:var(--accent)}
+main{padding:28px 0 48px}h1{font-size:34px;line-height:1.2;margin:.2em 0 .4em;letter-spacing:-.5px}h2{font-size:25px;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:20px;margin:1.4em 0 .4em}
+p{margin:0 0 1em}ul,ol{padding-left:1.3em}li{margin:.3em 0}code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:.92em}
+.meta{color:var(--muted);font-size:14px;margin-bottom:18px}.crumbs{font-size:14px;color:var(--muted)}.crumbs a{color:var(--muted)}
+.table{overflow-x:auto;margin:1.2em 0}table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}th{background:var(--soft)}
+.note{border-left:4px solid var(--accent);background:var(--soft);padding:12px 16px;margin:1.2em 0;border-radius:0 6px 6px 0}
+.toc{background:var(--soft);border-radius:8px;padding:14px 18px;margin:18px 0;font-size:15px}.toc strong{display:block;margin-bottom:4px}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:12px 14px;overflow-x:auto;font-size:14px;line-height:1.5}pre code{background:none;padding:0}
+.faq h3{font-size:18px}.sources{font-size:14px;color:var(--muted)}
+.cards{list-style:none;padding:0}.cards li{border-bottom:1px solid var(--line);padding:16px 0}.cards a{font-weight:700;font-size:19px;text-decoration:none}.cards p{margin:.3em 0 0;color:var(--muted);font-size:15px}
+.cat{font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--accent);font-weight:700}
+footer.site{border-top:1px solid var(--line);padding:24px 0;font-size:14px;color:var(--muted)}footer.site a{color:var(--muted);margin-right:14px}
+@media(max-width:600px){h1{font-size:28px}h2{font-size:22px}body{font-size:16.5px}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Save Gmail Attachments to Google Drive Automatically","description":"Save Gmail attachments to a Google Drive folder automatically with a free Apps Script and a time-driven trigger. Copy-paste code, filters and fixes.","datePublished":"2026-12-20","dateModified":"2026-12-20","mainEntityOfPage":"https://www.toolrubric.com/gmail-attachments-to-google-drive/","author":{"@type":"Organization","name":"ToolRubric Editorial Team","url":"https://www.toolrubric.com/about/"},"publisher":{"@type":"Organization","name":"ToolRubric","url":"https://www.toolrubric.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.toolrubric.com/"},{"@type":"ListItem","position":2,"name":"Workflow Automation","item":"https://www.toolrubric.com/workflow-automation/"},{"@type":"ListItem","position":3,"name":"How to Save Gmail Attachments to Google Drive Automatically","item":"https://www.toolrubric.com/gmail-attachments-to-google-drive/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can Gmail save attachments to Google Drive automatically?","acceptedAnswer":{"@type":"Answer","text":"Gmail has no built-in rule that saves every attachment to Drive. A short Apps Script with a time-driven trigger can do it for free, and automation tools like Zapier or Make can do it with their own Gmail and Google Drive integrations."}},{"@type":"Question","name":"Will the script save the same attachment twice?","acceptedAnswer":{"@type":"Answer","text":"Not if you label processed emails. The script below adds a label after saving and skips any email that already has it."}},{"@type":"Question","name":"Can I skip logos and images in email signatures?","acceptedAnswer":{"@type":"Answer","text":"Yes. GmailMessage.getAttachments accepts includeInlineImages set to false, which leaves out inline images such as signature logos."}},{"@type":"Question","name":"Does it work when my computer is off?","acceptedAnswer":{"@type":"Answer","text":"Yes. Installable time-driven triggers run on Google's servers under the account that created them."}}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5849935920443943" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="logo" href="/">Tool<span>Rubric</span></a>
+<nav class="main" aria-label="Main"><a href="/software-comparisons/">Software Comparisons</a><a href="/workflow-automation/">Workflow Automation</a><a href="/troubleshooting-fixes/">Troubleshooting & Fixes</a><a href="/productivity-ai-tools/">Productivity & AI Tools</a><a href="/about/">About</a></nav></div></header>
+<main><div class="wrap"><p class="crumbs"><a href="/">Home</a> › <a href="/workflow-automation/">Workflow Automation</a></p><h1>How to Save Gmail Attachments to Google Drive Automatically</h1><p class="meta">By the ToolRubric Editorial Team · Updated December 20, 2026</p><nav class="toc" aria-label="Contents"><strong>In this guide</strong><ol><li><a href="#which-method-should-you-use">Which method should you use?</a></li><li><a href="#how-do-you-set-up-the-apps-script">How do you set up the Apps Script?</a></li><li><a href="#what-does-the-script-look-like">What does the script look like?</a></li><li><a href="#how-do-you-save-only-invoices-or-one-sender-s-files">How do you save only invoices or one sender's files?</a></li><li><a href="#how-often-should-the-trigger-run">How often should the trigger run?</a></li><li><a href="#why-is-the-script-not-saving-files">Why is the script not saving files?</a></li></ol></nav><p>To save Gmail attachments to Google Drive automatically, use a short Apps Script that searches your inbox, copies each attachment into a Drive folder and labels the email as done, then run it on a time-driven trigger. It is free, runs on Google's servers and needs no add-on.</p>
+<p>Setup takes about 10 minutes. After that, invoices, receipts or reports that land in Gmail show up in your Drive folder on their own.</p>
+<h2 id="which-method-should-you-use">Which method should you use?</h2>
+<div class="table"><table><thead><tr><th>Method</th><th>Automatic?</th><th>Cost</th><th>Best for</th></tr></thead><tbody><tr><td><strong>Apps Script + time-driven trigger</strong></td><td>Yes</td><td>Free</td><td>One Gmail account, one or a few Drive folders</td></tr><tr><td><strong>Zapier or Make</strong></td><td>Yes</td><td>Uses tasks or credits</td><td>Teams that already pay for an automation tool</td></tr><tr><td><strong>Manual &quot;Save to Drive&quot; button</strong></td><td>No</td><td>Free</td><td>An occasional file</td></tr></tbody></table></div>
+<p>If you already run your automations in a paid tool, see our <a href="/zapier-vs-make/">Zapier vs Make comparison</a> before adding another workflow. For a free, single-account setup, the script below is the simplest route.</p>
+<h2 id="how-do-you-set-up-the-apps-script">How do you set up the Apps Script?</h2>
+<ol><li><strong>Create the Drive folder:</strong> open Google Drive, create a folder (for example &quot;Gmail attachments&quot;) and copy the long ID at the end of the folder's URL.</li><li><strong>Open Apps Script:</strong> go to script.google.com and create a new project.</li><li><strong>Paste the code:</strong> replace the sample code with the script in the next section and paste your folder ID into <code>FOLDER_ID</code>.</li><li><strong>Run it once:</strong> click Run and approve the Gmail and Drive permissions Google asks for. This first run also processes matching emails already in your inbox.</li><li><strong>Add the trigger:</strong> open Triggers, add a time-driven trigger for <code>saveAttachments</code> and pick how often it should run.</li></ol>
+<h2 id="what-does-the-script-look-like">What does the script look like?</h2>
+<pre><code>const FOLDER_ID = 'PASTE_YOUR_FOLDER_ID_HERE';
+const SEARCH = 'has:attachment -label:saved-to-drive newer_than:7d';
+const DONE_LABEL = 'saved-to-drive';
+
+function saveAttachments() {
+  const folder = DriveApp.getFolderById(FOLDER_ID);
+  const label = GmailApp.getUserLabelByName(DONE_LABEL) || GmailApp.createLabel(DONE_LABEL);
+  const threads = GmailApp.search(SEARCH, 0, 50);
+
+  threads.forEach(function (thread) {
+    thread.getMessages().forEach(function (message) {
+      const files = message.getAttachments({ includeInlineImages: false });
+      files.forEach(function (file) {
+        folder.createFile(file.copyBlob());
+      });
+    });
+    thread.addLabel(label);
+  });
+}</code></pre>
+<p>The script works in three steps:</p>
+<ul><li><strong>Search:</strong> <code>GmailApp.search</code> uses the same query syntax as the Gmail search box, so you can test the query in Gmail first.</li><li><strong>Save:</strong> each attachment is a Blob, so <code>copyBlob()</code> gives a copy that <code>Folder.createFile</code> can write straight into your folder.</li><li><strong>Mark as done:</strong> the label <code>saved-to-drive</code> keeps the next run from saving the same files again.</li></ul>
+<h2 id="how-do-you-save-only-invoices-or-one-sender-s-files">How do you save only invoices or one sender's files?</h2>
+<p>Change the <code>SEARCH</code> line. Anything that works in the Gmail search box works here.</p>
+<div class="table"><table><thead><tr><th>Goal</th><th>Search query</th></tr></thead><tbody><tr><td><strong>Only PDFs</strong></td><td><code>has:attachment filename:pdf -label:saved-to-drive</code></td></tr><tr><td><strong>One sender</strong></td><td><code>from:billing@example.com has:attachment -label:saved-to-drive</code></td></tr><tr><td><strong>Subject keyword</strong></td><td><code>subject:invoice has:attachment -label:saved-to-drive</code></td></tr><tr><td><strong>One Gmail label</strong></td><td><code>label:receipts has:attachment -label:saved-to-drive</code></td></tr></tbody></table></div>
+<p>Keep <code>-label:saved-to-drive</code> in every query. Without it, each run saves the same attachments again.</p>
+<h2 id="how-often-should-the-trigger-run">How often should the trigger run?</h2>
+<p>Hourly is enough for most inboxes. Receipts and reports rarely need to reach Drive within minutes, and fewer runs keep you further from Apps Script's daily quotas.</p>
+<p>If you receive a lot of attachments, keep the limit of 50 threads per run in <code>GmailApp.search</code>. The trigger picks up the rest on the next run, which avoids the script's maximum runtime.</p>
+<h2 id="why-is-the-script-not-saving-files">Why is the script not saving files?</h2>
+<ul><li><strong>No files appear:</strong> test the <code>SEARCH</code> query in the Gmail search box. If Gmail shows nothing, the script finds nothing either.</li><li><strong>Signature logos fill the folder:</strong> check that <code>includeInlineImages: false</code> is in the code.</li><li><strong>Duplicates appear:</strong> the label step failed or was removed from the query. Keep <code>-label:saved-to-drive</code> in <code>SEARCH</code>.</li><li><strong>The trigger stopped:</strong> Google emails a failure summary when a trigger errors. Open Executions in Apps Script to see the error, fix it and run the function once by hand.</li></ul>
+<p>The same scheduled-script pattern also lets you <a href="/export-google-sheets-csv-automatically/">export Google Sheets to CSV automatically</a>. If a scheduled script stops with a timeout, our guide to <a href="/fix-sheets-exceeded-execution-time/">fixing the Sheets &quot;exceeded maximum execution time&quot; error</a> covers the usual causes.</p><section class="faq"><h2 id="faq">Frequently asked questions</h2><h3>Can Gmail save attachments to Google Drive automatically?</h3><p>Gmail has no built-in rule that saves every attachment to Drive. A short Apps Script with a time-driven trigger can do it for free, and automation tools like Zapier or Make can do it with their own Gmail and Google Drive integrations.</p><h3>Will the script save the same attachment twice?</h3><p>Not if you label processed emails. The script below adds a label after saving and skips any email that already has it.</p><h3>Can I skip logos and images in email signatures?</h3><p>Yes. GmailMessage.getAttachments accepts includeInlineImages set to false, which leaves out inline images such as signature logos.</p><h3>Does it work when my computer is off?</h3><p>Yes. Installable time-driven triggers run on Google's servers under the account that created them.</p></section><h2 id="related">Related guides</h2><ul><li><a href="/export-google-sheets-csv-automatically/">How to Export Google Sheets to CSV Automatically</a></li><li><a href="/slack-jira-integration-bug-tracking/">How to Integrate Slack with Jira for Bug Tracking</a></li></ul><section class="sources"><h2 id="sources">Sources</h2><ul><li><a href="https://developers.google.com/apps-script/reference/gmail/gmail-message" rel="noopener nofollow" target="_blank">GmailMessage class reference (Google)</a></li><li><a href="https://developers.google.com/apps-script/reference/gmail/gmail-attachment" rel="noopener nofollow" target="_blank">GmailAttachment class reference (Google)</a></li><li><a href="https://developers.google.com/apps-script/reference/base/blob" rel="noopener nofollow" target="_blank">Blob class reference (Google)</a></li><li><a href="https://developers.google.com/apps-script/reference/drive/drive-app" rel="noopener nofollow" target="_blank">DriveApp class reference (Google)</a></li><li><a href="https://developers.google.com/apps-script/guides/triggers/installable" rel="noopener nofollow" target="_blank">Installable triggers (Google)</a></li></ul><p>Pricing and features change often. Always confirm current plans on the vendor's official pricing page.</p></section></div></main>
+<footer class="site"><div class="wrap"><p><a href="/about/">About Us</a><a href="/editorial-guidelines/">Editorial Guidelines</a><a href="/contact/">Contact Us</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms of Service</a></p>
+<p>&copy; 2026 ToolRubric. Independent publication. Product names and trademarks belong to their owners.</p></div></footer>
+</body>
+</html>
